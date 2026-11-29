@@ -5,23 +5,22 @@ const Room = require("../models/rooms");
 const HOST_DISCONNECT_GRACE_MS = 45_000;
 const PRESENCE_RECONNECT_GRACE_MS = 10_000;
 
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000")
+  .split(",")
+  .map((origin) => origin.trim());
+
 const initSocket = (server) => {
   const io = new Server(server, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:3000",
+      origin: allowedOrigins,
       methods: ["GET", "POST"],
       credentials: true,
     },
     transports: ["websocket", "polling"], // add this line
   });
 
-  // roomId -> timeout handle for a pending close, so a brief drop (sleep, wifi blip)
-  // doesn't kill the room if the host reconnects within the grace period
   const pendingRoomClosures = new Map();
 
-  // roomId -> Map(userId -> number of live sockets that user currently has open
-  // in that room), so "user-joined"/"user-left" fire once per real presence
-  // change, not once per socket connection (multiple tabs, reconnects, etc.)
   const roomPresence = new Map();
   // "roomId:userId" -> timeout handle for a delayed "user-left" broadcast, so
   // a brief disconnect (sleep, wifi blip) doesn't spam the room with a
