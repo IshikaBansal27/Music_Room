@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
-import { useAuth } from '../context/AuthContext';
 import  TopBar  from '../components/topBar';
 
 const Home = () => {
@@ -9,7 +8,6 @@ const Home = () => {
   const [joinCode, setJoinCode] = useState('');
   const [createError, setCreateError] = useState('');
   const [joinError, setJoinError] = useState('');
-  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleCreate = async (e) => {

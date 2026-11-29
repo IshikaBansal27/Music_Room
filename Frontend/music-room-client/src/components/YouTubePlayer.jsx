@@ -55,6 +55,7 @@ const YoutubePlayer = forwardRef(({ videoId, onReady }, ref) => {
         playerRef.current = null;
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   //load a new video when vedioId changes

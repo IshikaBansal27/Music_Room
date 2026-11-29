@@ -6,7 +6,6 @@ import { useAuth } from "../context/AuthContext";
 import YoutubePlayer from "../components/YouTubePlayer";
 import Queue from "../components/Queue";
 import Chat from "../components/chat";
-import SongSearch from "../components/SongSearch";
 import RoomTopBar from "../components/RoomTopBar";
 
 const Room = () => {
@@ -22,7 +21,7 @@ const Room = () => {
   const [members, setMembers] = useState([]);
   const [host, setHost] = useState('');
   const [isHost, setIsHost] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [, setIsPlaying] = useState(false);
   const [playerReady, setPlayerReady] = useState(false); // ← add this
   const [toast, setToast] = useState(null);
   const pendingSyncRef = useRef(null);

@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 const Queue = ({ queue, isHost , onSkip }) => {
 
   // return (
